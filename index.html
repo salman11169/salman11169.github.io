@@ -745,51 +745,51 @@
     color: var(--text); line-height: 1.9;
   }
 
-  /* 2x2 Architecture Bento Grid */
+  /* Sleek Frameless Editorial Architectural Pillars (Zero clunky numbered boxes) */
   .cs-hl-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 18px 26px;
   }
-  .cs-hl-card {
-    background: #ffffff; border: 1px solid var(--border);
-    border-radius: 20px; padding: 20px; box-shadow: var(--shadow-sm);
-    transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+  .cs-hl-item {
+    display: flex; align-items: flex-start; gap: 13px;
+    padding: 4px 0 4px 16px;
+    border-inline-start: 2.5px solid var(--teal-border);
+    transition: border-color 0.22s, transform 0.22s;
   }
-  .cs-hl-card:hover { transform: translateY(-3px); border-color: var(--teal-border); box-shadow: var(--shadow-md); }
-  .cs-hl-num {
-    display: inline-grid; place-items: center; width: 32px; height: 32px;
-    border-radius: 10px; background: var(--teal-soft); color: var(--teal-dark);
-    border: 1px solid var(--teal-border); font-size: 0.78rem; font-weight: 800;
-    margin-bottom: 12px;
+  html[dir="rtl"] .cs-hl-item { padding: 4px 16px 4px 0; }
+  .cs-hl-item:hover { border-inline-start-color: var(--teal); transform: translateX(3px); }
+  html[dir="rtl"] .cs-hl-item:hover { transform: translateX(-3px); }
+  .cs-hl-ico {
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+    display: grid; place-items: center;
+    background: var(--teal-soft); color: var(--teal-dark);
   }
-  .cs-hl-text { font-size: 0.92rem; font-weight: 500; color: var(--ink); line-height: 1.55; }
+  .cs-hl-ico.sky { background: var(--sky-soft); color: #1d4ed8; }
+  .cs-hl-ico.gold { background: var(--gold-bg); color: var(--gold-text); }
+  .cs-hl-ico.indigo { background: var(--indigo-soft); color: #4338ca; }
+  .cs-hl-text { font-size: 0.93rem; font-weight: 500; color: var(--ink); line-height: 1.55; padding-top: 4px; }
 
-  /* Swiss Expandable Accordions on Case Study Page */
-  .acc-list { display: flex; flex-direction: column; gap: 12px; }
-  .acc-item {
-    border: 1px solid var(--border); border-radius: 18px;
-    background: var(--bg-soft); overflow: hidden;
+  /* Open Editorial Technical Stack & Delivery Standards (Zero accordion arrows or nested boxes) */
+  .cs-sub-block { padding-top: 22px; margin-top: 22px; border-top: 1px solid var(--border); }
+  .cs-sub-block:first-child { padding-top: 0; margin-top: 0; border-top: none; }
+  .cs-sub-title {
+    font-size: 0.96rem; font-weight: 700; color: var(--ink); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
   }
-  .acc-btn {
-    width: 100%; display: flex; align-items: center; justify-content: space-between;
-    padding: 15px 20px; background: #ffffff; border: none; cursor: pointer;
-    font-size: 0.94rem; font-weight: 700; color: var(--ink); text-align: start;
+  .cs-sub-title::before {
+    content: ""; width: 4px; height: 16px; border-radius: 4px;
+    background: linear-gradient(180deg, #0d9488, #0284c7); flex-shrink: 0;
   }
-  .acc-chev { transition: transform 0.25s ease; color: var(--teal-dark); font-size: 0.85rem; }
-  .acc-item.open .acc-chev { transform: rotate(180deg); }
-  .acc-body { display: none; padding: 18px 20px; border-top: 1px solid var(--border); background: #fbfdff; }
-  .acc-item.open .acc-body { display: block; }
   .cs-stack-chips { display: flex; flex-wrap: wrap; gap: 9px; }
   .cs-stack-chips .tag { font-size: 0.82rem; padding: 7px 14px; border-radius: 11px; }
   .cs-standards-grid {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px;
   }
-  .cs-std-pill {
-    background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
-    padding: 11px 14px; font-size: 0.84rem; color: var(--text); font-weight: 400;
-    display: flex; align-items: flex-start; gap: 8px;
+  .cs-std-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.88rem; color: var(--text); font-weight: 400; line-height: 1.6;
   }
-  .cs-std-pill::before { content: "✓"; color: var(--teal); font-weight: 900; flex-shrink: 0; }
+  .cs-std-row svg { width: 17px; height: 17px; color: var(--teal); flex-shrink: 0; margin-top: 3px; }
 
   /* Related Projects Strip + Full-Width Prev/Next Pager */
   .cs-related-band {
@@ -2487,42 +2487,30 @@
           <div class="cs-aside-actions" id="csAsideActions"></div>
         </aside>
 
-        <!-- Right Rich Editorial Story & Accordions -->
+        <!-- Right Rich Editorial Story -->
         <div>
           <div class="cs-section-block">
-            <div class="cs-sec-label" data-en="01 · Project Overview" data-ar="01 · نظرة عامة على المشروع">01 · Project Overview</div>
+            <div class="cs-sec-label" data-en="Project Overview" data-ar="نظرة عامة على المشروع">Project Overview</div>
             <h2 class="cs-sec-heading" data-en="Problem, Solution &amp; System Scope" data-ar="الفكرة والحل والنطاق الهندسي">Problem, Solution &amp; System Scope</h2>
             <p class="cs-lead-desc" id="csDesc"></p>
           </div>
 
           <div class="cs-section-block">
-            <div class="cs-sec-label" data-en="02 · Engineering Highlights" data-ar="02 · أبرز الميزات المعمارية">02 · Engineering Highlights</div>
+            <div class="cs-sec-label" data-en="Engineering Highlights" data-ar="أبرز الميزات المعمارية">Engineering Highlights</div>
             <h2 class="cs-sec-heading" data-en="Core Architectural Pillars" data-ar="الركائز الهندسية والميزات الرئيسية">Core Architectural Pillars</h2>
             <div class="cs-hl-grid" id="csHighlights"></div>
           </div>
 
           <div class="cs-section-block" style="margin-bottom:0;">
-            <div class="cs-sec-label" data-en="03 · Technical Deep Dive" data-ar="03 · التفاصيل التقنية">03 · Technical Deep Dive</div>
+            <div class="cs-sec-label" data-en="Technical Deep Dive" data-ar="التفاصيل التقنية">Technical Deep Dive</div>
             <h2 class="cs-sec-heading" data-en="Stack &amp; Delivery Standards" data-ar="حزمة التقنيات ومعايير التنفيذ">Stack &amp; Delivery Standards</h2>
-            <div class="acc-list">
-              <div class="acc-item open" id="accStack">
-                <button type="button" class="acc-btn" onclick="toggleAcc('accStack')">
-                  <span data-en="Technology Stack &amp; Frameworks" data-ar="التقنيات والأطر البرمجية المستخدمة">Technology Stack &amp; Frameworks</span>
-                  <span class="acc-chev">▼</span>
-                </button>
-                <div class="acc-body">
-                  <div class="cs-stack-chips" id="csTags"></div>
-                </div>
-              </div>
-              <div class="acc-item open" id="accStandards">
-                <button type="button" class="acc-btn" onclick="toggleAcc('accStandards')">
-                  <span data-en="Engineering Standards &amp; Quality" data-ar="معايير الجودة والهندسة البرمجية">Engineering Standards &amp; Quality</span>
-                  <span class="acc-chev">▼</span>
-                </button>
-                <div class="acc-body">
-                  <div class="cs-standards-grid" id="csStandards"></div>
-                </div>
-              </div>
+            <div class="cs-sub-block">
+              <h3 class="cs-sub-title" data-en="Technology Stack &amp; Frameworks" data-ar="التقنيات والأطر البرمجية المستخدمة">Technology Stack &amp; Frameworks</h3>
+              <div class="cs-stack-chips" id="csTags"></div>
+            </div>
+            <div class="cs-sub-block">
+              <h3 class="cs-sub-title" data-en="Engineering Standards &amp; Quality" data-ar="معايير الجودة والهندسة البرمجية">Engineering Standards &amp; Quality</h3>
+              <div class="cs-standards-grid" id="csStandards"></div>
             </div>
           </div>
         </div>
@@ -2980,11 +2968,17 @@ function renderProjectPage(id) {
     `;
   }
 
-  // 2x2 Architecture Highlights Bento
+  // Frameless Editorial Architectural Pillars with Crisp Vector Icons (No clunky number boxes)
   const hls = isAr ? d.highlights_ar : d.highlights_en;
+  const hlIcons = [
+    ['', '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'],
+    ['sky', '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>'],
+    ['gold', '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>'],
+    ['indigo', '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>']
+  ];
   document.getElementById('csHighlights').innerHTML = hls.map((h, i) => `
-    <div class="cs-hl-card">
-      <div class="cs-hl-num">0${i + 1}</div>
+    <div class="cs-hl-item">
+      <span class="cs-hl-ico ${hlIcons[i % 4][0]}" aria-hidden="true">${hlIcons[i % 4][1]}</span>
       <div class="cs-hl-text">${h}</div>
     </div>
   `).join('');
@@ -2992,7 +2986,7 @@ function renderProjectPage(id) {
   // Stack tags
   document.getElementById('csTags').innerHTML = d.tags.map(([lbl, cls]) => `<span class="tag ${cls}">${lbl}</span>`).join('');
 
-  // Engineering Standards
+  // Frameless Engineering Standards Checklist with Vector Check-Circle Icons
   const stds = isAr ? [
     'تصميم قاعدة بيانات مهيكلة ونظيفة مع علاقات واضحة',
     'بنية كود منظمة قابلة للتوسع والصيانة طويلة المدى',
@@ -3004,7 +2998,8 @@ function renderProjectPage(id) {
     'Responsive UX with bilingual Arabic/English readiness',
     'Role-based access control, validation & secure workflows'
   ];
-  document.getElementById('csStandards').innerHTML = stds.map(s => `<div class="cs-std-pill"><span>${s}</span></div>`).join('');
+  const checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+  document.getElementById('csStandards').innerHTML = stds.map(s => `<div class="cs-std-row">${checkSvg}<span>${s}</span></div>`).join('');
 
   // Related Projects (same domain)
   const myCats = (d.cats || '').split(' ').filter(Boolean);
