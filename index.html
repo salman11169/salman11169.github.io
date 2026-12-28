@@ -2385,7 +2385,7 @@
           <textarea id="msgBody" placeholder="Write a quick message or interview details..." data-ph-en="Write a quick message or interview details..." data-ph-ar="اكتب رسالتك أو تفاصيل المقابلة..."></textarea>
         </div>
         <label class="cv-check">
-          <input type="checkbox" id="msgCv" checked />
+          <input type="checkbox" id="msgCv" />
           <span data-en="I would also like to receive Salman's formal CV" data-ar="أرغب أيضاً في الحصول على السيرة الذاتية الرسمية">I would also like to receive Salman's formal CV</span>
         </label>
         <div class="composer-actions">
@@ -2937,7 +2937,7 @@ function renderProjectPage(id) {
 
   const topCta = document.getElementById('csTopCta');
   const asideAct = document.getElementById('csAsideActions');
-  const waAsk = 'https://wa.me/966543540294?text=' + encodeURIComponent((isAr ? 'مرحباً سلمان، أود الاستفسار عن مشروع: ' : 'Hi Salman, I would like to discuss your project: ') + titleTxt);
+  const waAsk = 'https://wa.me/966543540294';
   if (d.url) {
     topCta.innerHTML = `<a class="cv-nav-btn" href="${d.url}" target="_blank">GitHub ↗</a>`;
     asideAct.innerHTML = `
@@ -3038,16 +3038,26 @@ document.addEventListener('keydown', e => {
 
 // ===== 7. INSTANT MESSAGE & CV COMPOSER =====
 function sendQuick(mode) {
-  const name = document.getElementById('msgName').value.trim() || (currentLang === 'ar' ? 'جهة توظيف' : 'Hiring Team');
-  const role = document.getElementById('msgRole').value.trim() || (currentLang === 'ar' ? 'فرصة عمل تقنية' : 'Software Engineering Role');
-  const body = document.getElementById('msgBody').value.trim() || (currentLang === 'ar' ? 'مرحباً سلمان، نرغب في التواصل معك بشأن فرصة عمل.' : 'Hello Salman, we would like to connect regarding an opportunity.');
+  const name = document.getElementById('msgName').value.trim();
+  const role = document.getElementById('msgRole').value.trim();
+  const body = document.getElementById('msgBody').value.trim();
   const wantCv = document.getElementById('msgCv').checked;
-  const cvLine = wantCv ? (currentLang === 'ar' ? '\n(يرجى إرسال السيرة الذاتية الرسمية)' : '\n(Please also share your formal CV)') : '';
-  const fullMsg = `Hi Salman — From: ${name} | Topic: ${role}\n${body}${cvLine}`;
+  const parts = [];
+  if (name) parts.push(name);
+  if (role) parts.push(role);
+  if (body) parts.push(body);
+  if (wantCv) parts.push(currentLang === 'ar' ? 'أرغب في الحصول على السيرة الذاتية' : 'Please share your formal CV');
+  const fullMsg = parts.join('\n');
   if (mode === 'wa') {
-    window.open('https://wa.me/966543540294?text=' + encodeURIComponent(fullMsg), '_blank');
+    window.open(fullMsg ? ('https://wa.me/966543540294?text=' + encodeURIComponent(fullMsg)) : 'https://wa.me/966543540294', '_blank');
   } else {
-    window.location.href = 'mailto:alamersalma1@gmail.com?subject=' + encodeURIComponent(role + ' — ' + name) + '&body=' + encodeURIComponent(fullMsg);
+    if (!fullMsg) {
+      window.location.href = 'mailto:alamersalma1@gmail.com';
+    } else {
+      const subj = role || name || '';
+      const q = (subj ? ('subject=' + encodeURIComponent(subj) + '&') : '') + 'body=' + encodeURIComponent(fullMsg);
+      window.location.href = 'mailto:alamersalma1@gmail.com?' + q;
+    }
   }
 }
 
